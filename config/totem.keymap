@@ -166,8 +166,8 @@
             display-name = "Navigation";
             bindings = <
         &trans      &kp HOME       &kp UP_ARROW   &kp END           &kp PG_UP        &kp PLUS         &kp MINUS           &kp KP_MULTIPLY    &kp KP_DIVIDE      &kp EQUAL
-        &trans      &hm LALT LEFT  &hm LGUI DOWN  &hm LSHIFT RIGHT  &kp PAGE_DOWN    &kp NUMBER_1     &hm RSHFT NUMBER_2  &hm RGUI NUMBER_3  &hm RALT NUMBER_4  &hm RCTRL NUMBER_5
-&trans  &caps_word  &trans         &trans         &trans            &trans           &kp NUMBER_6     &kp NUMBER_7        &kp NUMBER_8       &kp NUMBER_9       &kp NUMBER_0    &kp PERCENT
+        &trans      &hm LALT LEFT  &hm LGUI DOWN  &hm LSHIFT RIGHT  &kp PAGE_DOWN    &kp NUMBER_6     &hm RSHFT NUMBER_7  &hm RGUI NUMBER_8  &hm RALT NUMBER_9  &hm RCTRL NUMBER_0
+&trans  &caps_word  &trans         &trans         &trans            &trans           &kp NUMBER_1     &kp NUMBER_2        &kp NUMBER_3       &kp NUMBER_4       &kp NUMBER_5    &kp PERCENT
                                    &trans         &trans            &trans           &trans           &kp COMMA           &kp DOT
             >;
         };
