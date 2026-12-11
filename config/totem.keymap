@@ -10,6 +10,10 @@
 //
 // ▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄
 
+// Faster mouse top speed (ZMK default 600); must precede the includes
+// Faster mouse top speed (ZMK default 600); must precede the includes
+#define ZMK_POINTING_DEFAULT_MOVE_VAL 1500
+
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
@@ -37,6 +41,12 @@
     global-quick-tap;
     flavor = "tap-preferred";
     tapping-term-ms = <170>;
+};
+
+// Mouse: quadratic ramp so taps nudge a few pixels, holds accelerate to full speed
+&mmv {
+    time-to-max-speed-ms = <800>;
+    acceleration-exponent = <2>;
 };
 
 &lt {
