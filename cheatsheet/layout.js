@@ -68,11 +68,11 @@ const KEYS = [
 
   // 20–31 bottom alpha + outer
   { base: I.esc, layerSwitch: "Fun", tapHint: "Esc", overlays: {} },
-  { base: "Z", overlays: { Nav: "Caps", Czech: "ž" } },
+  { base: "Z", overlays: { Czech: "ž" } },
   { base: "X", overlays: { Czech: "ß" } },
   { base: "C", overlays: { Sym: "}", Fun: I.prev, Czech: "č" } },
   { base: "V", overlays: { Sym: "]", Fun: I.play, Czech: "ˇ" } },
-  { base: "B", overlays: { Sym: ")", Fun: I.next, Czech: "¨" } },
+  { base: "B", overlays: { Nav: "Caps", Sym: ")", Fun: I.next, Czech: "¨" } },
   { base: "N", overlays: { Nav: "1", Sym: "−", Fun: "F1", Czech: "ň" } },
   { base: "M", overlays: { Nav: "2", Sym: "=", Fun: "F2", Czech: "´" } },
   { base: ",", overlays: { Nav: "3", Sym: "+", Fun: "F3" } },
@@ -86,5 +86,5 @@ const KEYS = [
   { base: I.spc, layerSwitch: "Nav", tapHint: "Space", overlays: {} },
   { base: I.ret, layerSwitch: "Nav", tapHint: "Enter", overlays: {} },
   { base: "−", layerSwitch: "Sym", overlays: { Nav: "," } },
-  { base: I.bspc, layerSwitch: "Fun", tapHint: "Bksp", overlays: { Nav: "." } },
+  { base: I.bspc, layerSwitch: "Fun", tapHint: "Bksp", overlays: {} },
 ];
