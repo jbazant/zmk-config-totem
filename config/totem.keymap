@@ -80,7 +80,7 @@
             time-to-max-speed-ms = <0>;
         };
 
-        // Mouse move key: a tap gives a visible step (40 ms nudge), holding then
+        // Mouse move key: a tap gives a small step (20 ms nudge), holding then
         // continues with the accelerating &mmv until release.
 
         mmv_tap: mouse_move_tap {
@@ -91,7 +91,7 @@
             bindings
                 // wait-time applies after each following binding, so set it
                 // before the nudge press and reset it right after
-                = <&macro_wait_time 40>
+                = <&macro_wait_time 20>
                 , <&macro_param_1to1 &macro_press &mmv_nudge MACRO_PLACEHOLDER>
                 , <&macro_wait_time 0>
                 , <&macro_param_1to1 &macro_release &mmv_nudge MACRO_PLACEHOLDER>
