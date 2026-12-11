@@ -17,6 +17,7 @@
 #include <behaviors.dtsi>
 #include <dt-bindings/zmk/keys.h>
 #include <dt-bindings/zmk/pointing.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
 #include "czech_macos.dtsi"
 
 #define Base    0
@@ -43,7 +44,7 @@
     tapping-term-ms = <170>;
 };
 
-// Mouse: quadratic ramp so taps nudge a few pixels, holds accelerate to full speed
+// Mouse hold: quadratic ramp so movement starts slow and accelerates to full speed
 &mmv {
     time-to-max-speed-ms = <800>;
     acceleration-exponent = <2>;
@@ -66,6 +67,35 @@
             quick-tap-ms = <125>;
             global-quick-tap;
             bindings = <&kp>, <&kp>;
+        };
+
+        // Constant-speed mover used for the fixed step at the start of each press.
+
+        mmv_nudge: mouse_move_nudge {
+            compatible = "zmk,behavior-input-two-axis";
+            #binding-cells = <1>;
+            x-input-code = <INPUT_REL_X>;
+            y-input-code = <INPUT_REL_Y>;
+            trigger-period-ms = <16>;
+            time-to-max-speed-ms = <0>;
+        };
+
+        // Mouse move key: a tap gives a visible step (40 ms nudge), holding then
+        // continues with the accelerating &mmv until release.
+
+        mmv_tap: mouse_move_tap {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings
+                = <&macro_param_1to1 &macro_press &mmv_nudge MACRO_PLACEHOLDER>
+                , <&macro_wait_time 40>
+                , <&macro_param_1to1 &macro_release &mmv_nudge MACRO_PLACEHOLDER>
+                , <&macro_param_1to1 &macro_press &mmv MACRO_PLACEHOLDER>
+                , <&macro_pause_for_release>
+                , <&macro_param_1to1 &macro_release &mmv MACRO_PLACEHOLDER>
+                ;
         };
 
         // Hold-tap always requires 2 binding cells in ZMK; tap side is 0-param
@@ -100,6 +130,11 @@
             global-quick-tap;
             bindings = <&kp>, <&cs_nc>;
         };
+    };
+
+    mmv_nudge_input_listener {
+        compatible = "zmk,input-listener";
+        device = <&mmv_nudge>;
     };
 
     // DE/SK: hold accent key on Czech layer + base letter.
@@ -225,8 +260,8 @@
         Mouse {
             display-name = "Mouse";
             bindings = <
-        &trans  &trans          &mmv MOVE_UP    &trans           &trans    &trans     &trans  &trans  &trans  &trans
-        &trans  &mmv MOVE_LEFT  &mmv MOVE_DOWN  &mmv MOVE_RIGHT  &trans    &trans     &trans  &trans  &trans  &trans
+        &trans  &trans          &mmv_tap MOVE_UP    &trans           &trans    &trans     &trans  &trans  &trans  &trans
+        &trans  &mmv_tap MOVE_LEFT  &mmv_tap MOVE_DOWN  &mmv_tap MOVE_RIGHT  &trans    &trans     &trans  &trans  &trans  &trans
 &trans  &trans  &trans          &trans          &trans           &trans    &trans     &trans  &trans  &trans  &trans  &trans
                                 &mo Scroll      &mkp LCLK        &mkp RCLK &mkp LCLK  &mkp RCLK  &mo Scroll
             >;
