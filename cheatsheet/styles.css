@@ -105,6 +105,8 @@ h1 {
 
 .key.layer-switch {
   border-width: 2px;
+  background: color-mix(in srgb, var(--ls) 28%, var(--key));
+  border-color: var(--ls);
 }
 
 .key .mod-label {
@@ -188,6 +190,48 @@ h1 {
 .c-fun   { color: var(--fun); font-weight: 400; font-size: 0.6rem; line-height: 1rem;}
 .c-czech { color: var(--czech); }
 
+/* Layer visibility toggles */
+.legend .toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 0.15rem 0.45rem;
+  cursor: pointer;
+}
+
+.legend .toggle:hover { border-color: rgba(255, 255, 255, 0.25); }
+.legend .toggle:focus-visible { outline: 2px solid var(--mod); outline-offset: 1px; }
+
+.legend .toggle[aria-pressed="false"] {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+body.hide-nav   .c-nav,
+body.hide-sym   .c-sym,
+body.hide-fun   .c-fun,
+body.hide-czech .c-czech,
+body.hide-mods  .mod-label { display: none; }
+
+body.hide-nav   .key.ls-nav,
+body.hide-sym   .key.ls-sym,
+body.hide-fun   .key.ls-fun,
+body.hide-czech .key.ls-czech {
+  border-width: 1px;
+  background: var(--key);
+  border-color: var(--key-border);
+}
+
+body.hide-mods .key.has-mod:not(.layer-switch) {
+  background: var(--key);
+  border-color: var(--key-border);
+}
+
 .icon {
   width: 13px;
   height: 13px;
@@ -219,6 +263,9 @@ h1 {
   }
 
   .note { display: none; }
+
+  .legend .toggle { border: none; cursor: default; }
+  .legend .toggle[aria-pressed="false"] { display: none; }
 
   .board-wrap {
     overflow: visible;

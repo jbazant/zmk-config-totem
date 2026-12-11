@@ -8,14 +8,15 @@
 </head>
 <body>
   <h1>TOTEM · all layers</h1>
-  <div class="legend">
+  <div class="legend" id="legend">
     <span><i class="swatch" style="background:var(--base)"></i> Base</span>
-    <span><i class="swatch" style="background:var(--nav)"></i> Nav</span>
-    <span><i class="swatch" style="background:var(--sym)"></i> Sym</span>
-    <span><i class="swatch" style="background:var(--fun)"></i> Fun</span>
-    <span><i class="swatch" style="background:var(--czech)"></i> Czech</span>
-    <span><i class="swatch mod"></i> Homerow mods</span>
+    <button type="button" class="toggle" data-layer="nav" aria-pressed="true"><i class="swatch" style="background:var(--nav)"></i> Nav</button>
+    <button type="button" class="toggle" data-layer="sym" aria-pressed="true"><i class="swatch" style="background:var(--sym)"></i> Sym</button>
+    <button type="button" class="toggle" data-layer="fun" aria-pressed="true"><i class="swatch" style="background:var(--fun)"></i> Fun</button>
+    <button type="button" class="toggle" data-layer="czech" aria-pressed="true"><i class="swatch" style="background:var(--czech)"></i> Czech</button>
+    <button type="button" class="toggle" data-layer="mods" aria-pressed="true"><i class="swatch mod"></i> Homerow mods</button>
   </div>
+  <p class="note">Click a layer to show or hide it. Printing uses the same selection.</p>
 
   <div class="board-wrap">
     <div class="board" id="board"></div>

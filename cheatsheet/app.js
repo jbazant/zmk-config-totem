@@ -7,9 +7,8 @@ KEYS.forEach((k, i) => {
   if (i >= 32) el.classList.add("thumb");
   if (k.mod) el.classList.add("has-mod");
   if (k.layerSwitch) {
-    el.classList.add("layer-switch");
-    el.style.background = `color-mix(in srgb, ${LAYER_COLORS[k.layerSwitch]} 28%, var(--key))`;
-    el.style.borderColor = LAYER_COLORS[k.layerSwitch];
+    el.classList.add("layer-switch", `ls-${k.layerSwitch.toLowerCase()}`);
+    el.style.setProperty("--ls", LAYER_COLORS[k.layerSwitch]);
   }
 
   el.style.left = `calc(${p.x} * var(--u))`;
@@ -36,6 +35,46 @@ KEYS.forEach((k, i) => {
 
   el.innerHTML = html;
   board.appendChild(el);
+});
+
+// Layer visibility toggles; hidden layers are dropped from print too.
+const STORAGE_KEY = "totem-cheatsheet-hidden";
+const toggles = document.querySelectorAll("#legend .toggle");
+
+function loadHidden() {
+  try {
+    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+  } catch {
+    return [];
+  }
+}
+
+function saveHidden(hidden) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(hidden));
+  } catch {}
+}
+
+function applyHidden(hidden) {
+  toggles.forEach((btn) => {
+    const layer = btn.dataset.layer;
+    const on = !hidden.includes(layer);
+    btn.setAttribute("aria-pressed", String(on));
+    document.body.classList.toggle(`hide-${layer}`, !on);
+  });
+}
+
+let hidden = loadHidden();
+applyHidden(hidden);
+toggles.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const layer = btn.dataset.layer;
+    hidden = hidden.includes(layer)
+      ? hidden.filter((l) => l !== layer)
+      : [...hidden, layer];
+    applyHidden(hidden);
+    saveHidden(hidden);
+  });
 });
 
 const wrap = document.querySelector(".board-wrap");
