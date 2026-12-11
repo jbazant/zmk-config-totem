@@ -22,6 +22,9 @@ const I = {
   tab: `<svg class="icon" viewBox="0 0 24 24"><path d="M4 6h2v12H4V6zm4 5h7.2L13 8.8 14.4 7.4 20 13l-5.6 5.6-1.4-1.4L15.2 15H8v-4zm12-5h-2v12h2V6z"/></svg>`,
   ret: `<svg class="icon" viewBox="0 0 24 24"><path d="M19 7v6H7.8l2.3-2.3L8.7 9.3 4 14l4.7 4.7 1.4-1.4L7.8 15H21V7h-2z"/></svg>`,
   spc: `<svg class="icon" viewBox="0 0 24 24"><path d="M3 14h18v3H3v-3z"/></svg>`,
+  lmb: `<svg class="icon" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 3v7.5M6 10.5h12" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12 3.9v6.6H6.9V9A5.1 5.1 0 0 1 12 3.9z"/></svg>`,
+  rmb: `<svg class="icon" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="6" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 3v7.5M6 10.5h12" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M12 3.9v6.6h5.1V9A5.1 5.1 0 0 0 12 3.9z"/></svg>`,
+  scroll: `<svg class="icon" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5" stroke="currentColor" stroke-width="1.8" fill="none"/><path d="M12 6l2.2 2.6H9.8zM12 18l-2.2-2.6h4.4z"/><rect x="11.1" y="10" width="1.8" height="4" rx=".9"/></svg>`,
   esc: `<svg class="icon" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>`,
 };
 
@@ -37,6 +40,7 @@ const LAYER_COLORS = {
   Sym: "var(--sym)",
   Fun: "var(--fun)",
   Czech: "var(--czech)",
+  Mouse: "var(--mouse)",
 };
 
 // Per-key: base label, optional mod (shown once), optional layerSwitch, overlays by layer
@@ -45,7 +49,7 @@ const KEYS = [
   // 0–9 top row
   { base: "Q", overlays: { Sym: "!" } },
   { base: "W", overlays: { Nav: I.home, Sym: "@", Czech: "ě" } },
-  { base: "E", overlays: { Nav: I.up, Sym: "#", Fun: I.mute, Czech: "é" } },
+  { base: "E", overlays: { Nav: I.up, Sym: "#", Fun: I.mute, Czech: "é", Mouse: "⇡" } },
   { base: "R", overlays: { Nav: I.end, Sym: "$", Fun: I.volDn, Czech: "ř" } },
   { base: "T", overlays: { Nav: I.pgup, Sym: "%", Fun: I.volUp, Czech: "ť" } },
   { base: "Y", overlays: { Nav: "+", Sym: "^", Fun: "F11", Czech: "ý" } },
@@ -56,9 +60,9 @@ const KEYS = [
 
   // 10–19 home row
   { base: "A", mod: "LCTRL", overlays: { Sym: "°", Czech: "á" } },
-  { base: "S", mod: "LALT", overlays: { Nav: I.left, Sym: "~", Czech: "š" } },
-  { base: "D", mod: "LGUI", overlays: { Nav: I.dn, Sym: "{", Czech: "ď" } },
-  { base: "F", mod: "LSHIFT", overlays: { Nav: I.right, Sym: "[", Fun: I.briDn } },
+  { base: "S", mod: "LALT", overlays: { Nav: I.left, Sym: "~", Czech: "š", Mouse: "⇠" } },
+  { base: "D", mod: "LGUI", overlays: { Nav: I.dn, Sym: "{", Czech: "ď", Mouse: "⇣" } },
+  { base: "F", mod: "LSHIFT", overlays: { Nav: I.right, Sym: "[", Fun: I.briDn, Mouse: "⇢" } },
   { base: "G", overlays: { Nav: I.pgdn, Sym: "(", Fun: I.briUp } },
   { base: "H", overlays: { Nav: "6", Sym: "@", Fun: "F6" } },
   { base: "J", mod: "RSHFT", overlays: { Nav: "7", Sym: "€", Fun: "F7", Czech: "ů" } },
@@ -78,13 +82,13 @@ const KEYS = [
   { base: ",", overlays: { Nav: "3", Sym: "+", Fun: "F3" } },
   { base: ".", overlays: { Nav: "4", Sym: "<", Fun: "F4" } },
   { base: "/", overlays: { Nav: "5", Sym: ">", Fun: "F5" } },
-  { base: "'", layerSwitch: "Czech", overlays: { Nav: "%", Sym: "`", Fun: I.coffee } },
+  { base: "'", layerSwitch: "Mouse", overlays: { Nav: "%", Sym: "`", Fun: I.coffee } },
 
   // 32–37 thumbs
-  { base: I.del, mod: "LGUI", tapHint: "Del", overlays: {} },
-  { base: I.tab, layerSwitch: "Czech", tapHint: "Tab", overlays: {} },
-  { base: I.spc, layerSwitch: "Nav", tapHint: "Space", overlays: {} },
-  { base: I.ret, layerSwitch: "Nav", tapHint: "Enter", overlays: {} },
-  { base: "−", layerSwitch: "Sym", overlays: { Nav: "," } },
-  { base: I.bspc, layerSwitch: "Fun", tapHint: "Bksp", overlays: {} },
+  { base: I.del, mod: "LGUI", tapHint: "Del", overlays: { Mouse: I.scroll } },
+  { base: I.tab, layerSwitch: "Czech", tapHint: "Tab", overlays: { Mouse: I.lmb } },
+  { base: I.spc, layerSwitch: "Nav", tapHint: "Space", overlays: { Mouse: I.rmb } },
+  { base: I.ret, layerSwitch: "Nav", tapHint: "Enter", overlays: { Mouse: I.lmb } },
+  { base: "−", layerSwitch: "Sym", overlays: { Nav: ",", Mouse: I.rmb } },
+  { base: I.bspc, layerSwitch: "Fun", tapHint: "Bksp", overlays: { Mouse: I.scroll } },
 ];

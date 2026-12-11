@@ -20,7 +20,7 @@ KEYS.forEach((k, i) => {
     html += `<span class="mod-label" title="${k.mod}">${MOD[k.mod] || k.mod}</span>`;
   }
 
-  const order = ["Nav", "Sym", "Czech", "Fun"];
+  const order = ["Nav", "Sym", "Czech", "Fun", "Mouse"];
   const cells = order
     .filter((L) => k.overlays[L] != null)
     .map((L) => `<span class="c-${L.toLowerCase()}">${k.overlays[L]}</span>`)

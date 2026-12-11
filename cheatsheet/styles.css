@@ -9,6 +9,7 @@
   --sym: #9b6bd6;
   --fun: #8a8296;
   --czech: #5ecf8e;
+  --mouse: #e07b39;
   --mod: #5b9fd4;
   --mod-bg: rgba(91, 159, 212, 0.28);
   --u: 72px;
@@ -189,6 +190,7 @@ h1 {
 .c-sym   { color: var(--sym); }
 .c-fun   { color: var(--fun); font-weight: 400; font-size: 0.6rem; line-height: 1rem;}
 .c-czech { color: var(--czech); }
+.c-mouse  { color: var(--mouse); }
 
 /* Layer visibility toggles */
 .legend .toggle {
@@ -216,12 +218,14 @@ body.hide-nav   .c-nav,
 body.hide-sym   .c-sym,
 body.hide-fun   .c-fun,
 body.hide-czech .c-czech,
+body.hide-mouse .c-mouse,
 body.hide-mods  .mod-label { display: none; }
 
 body.hide-nav   .key.ls-nav,
 body.hide-sym   .key.ls-sym,
 body.hide-fun   .key.ls-fun,
-body.hide-czech .key.ls-czech {
+body.hide-czech .key.ls-czech,
+body.hide-mouse .key.ls-mouse {
   border-width: 1px;
   background: var(--key);
   border-color: var(--key-border);
